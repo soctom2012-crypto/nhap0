@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Luyện tập hùng biện & tranh biện với AI - Phát triển kỹ năng thuyết trình, tư duy phản biện">
+    <meta name="theme-color" content="#1e3c72">
+    <title>Hùng Biện 360 | Luyện nói & Tranh biện cùng AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f4f7fb 0%, #eef2f8 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Inter', 'Noto Sans', sans-serif;
+            padding: 1.5rem;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .hero {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.25rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .badge-mini {
+            background: #eef2ff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Grid layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 32px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 5px solid #f97316;
+            padding-left: 1rem;
+            margin-bottom: 1.25rem;
+            color: #0f172a;
+        }
+
+        .topic-box {
+            background: #fefaf5;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ffedd5;
+        }
+
+        .topic-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+
+        .btn-stance {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-stance.pro {
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        .btn-stance.con {
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+        .btn-stance.active-pro {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .btn-stance.active-con {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .ai-feedback {
+            background: #f0f9ff;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 0.9rem;
+            color: #0c4a6e;
+            border-left: 4px solid #0284c7;
+            margin-top: 0.8rem;
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 1rem;
+            border: 1px solid #cbd5e1;
+            padding: 0.8rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            background: #fefefe;
+        }
+
+        .btn-submit {
+            margin-top: 0.75rem;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #0f2b4f;
+        }
+
+        /* Video section */
+        .video-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .video-card {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            overflow: hidden;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+        }
+        .video-caption {
+            padding: 0.7rem 1rem;
+            font-weight: 500;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        /* Action plan */
+        .action-plan {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .plan-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .plan-item {
+            background: white;
+            flex: 1;
+            min-width: 170px;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Gamification */
+        .gamify-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        .calendar-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            margin: 1.2rem 0;
+        }
+        .star-cell {
+            background: #f1f3f6;
+            border-radius: 12px;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .star-cell.active {
+            background: #fbbf24;
+            color: #1e293b;
+            box-shadow: 0 2px 6px rgba(251,191,36,0.3);
+        }
+        .btn-checkin {
+            background: #2c7da0;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin: 0.5rem 0 0.8rem;
+            cursor: pointer;
+        }
+        .notification-smart {
+            background: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .stats-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2edf2;
+            padding: 0.7rem 0;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            width: 100%;
+            margin: 8px 0;
+        }
+        .progress-fill {
+            background: #3b82f6;
+            width: 0%;
+            height: 8px;
+            border-radius: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+            border-top: 1px solid #dce5ec;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 780px) {
+            .grid-2, .gamify-row {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+        .reset-btn {
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="hero">
+        <div>
+            <h1>🎤 Hùng Biện & Tranh Biện 360</h1>
+            <p style="font-size: 0.85rem; margin-top: 4px;">Rèn tư duy phản biện - Làm chủ sân khấu cùng AI</p>
+        </div>
+        <div class="badge-mini">
+            <span>⭐ <span id="totalCheckins">0</span> ngày</span>
+            <span>📝 <span id="totalPostsDisplay">0</span> bài</span>
+            <span>⏱️ <span id="hoursDisplay">0.0</span> giờ</span>
+        </div>
+    </div>
+
+    <!-- 2 nhóm tranh biện chính -->
+    <div class="grid-2">
+        <!-- Nhóm Công nghệ AI -->
+        <div class="card">
+            <div class="section-title">🤖 AI: Tiến bộ hay Phụ thuộc?</div>
+            <div class="topic-box">
+                <div class="topic-title">⚖️ Lập trường của bạn</div>
+                <div class="btn-group" id="techStanceGroup">
+                    <button class="btn-stance pro" data-tech="pro">✅ Tiến bộ vượt trội</button>
+                    <button class="btn-stance con" data-tech="con">⚠️ Gia tăng phụ thuộc</button>
+                </div>
+                <div id="techFeedbackMsg" class="ai-feedback">💡 Chọn quan điểm để AI hỗ trợ lập luận sắc bén.</div>
+            </div>
+            <div>
+                <label style="font-weight: 600; font-size: 0.9rem;">📝 Luận điểm của bạn</label>
+                <textarea id="techSpeechInput" rows="2" placeholder="VD: AI tự động hóa giúp con người tập trung sáng tạo..."></textarea>
+                <button id="submitTechBtn" class="btn-submit">🎙️ Gửi & Nhận phản hồi AI</button>
+            </div>
+        </div>
+
+        <!-- Nhóm Kỹ năng Thành công -->
+        <div class="card">
+            <div class="section-title">🏆 Nỗ lực hay May mắn?</div>
+            <div class="topic-box">
+                <div class="topic-title">🍀 Chọn góc nhìn</div>
+                <div class="btn-group" id="skillStanceGroup">
+                    <button class="btn-stance pro" data-skill="pro">💪 Nỗ lực quyết định</button>
+                    <button class="btn-stance con" data-skill="con">🎲 May mắn là chính</button>
+                </div>
+                <div id="skillFeedbackMsg" class="ai-feedback">🌟 Chọn lập trường để xây dựng tranh biện hoàn hảo.</div>
+            </div>
+            <div>
+                <label style="font-weight: 600; font-size: 0.9rem;">📢 Bài tranh biện của bạn</label>
+                <textarea id="skillSpeechInput" rows="2" placeholder="Viết luận điểm: nỗ lực hay may mắn tạo nên thành công?"></textarea>
+                <button id="submitSkillBtn" class="btn-submit">✨ Gửi & Cải thiện kỹ năng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video thư viện: Body language & Eye contact -->
+    <div class="card" style="margin-bottom: 1.8rem;">
+        <div class="section-title">📺 Thư viện Video (Watch & Learn)</div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe loading="lazy" src="https://www.youtube.com/embed/Z4zP9ca8iVc" title="Eye Contact Confidence" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption">👁️ Giao tiếp bằng mắt - Bí quyết thuyết phục mọi khán giả</div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe loading="lazy" src="https://www.youtube.com/embed/ks_Gz2Kv_yU" title="Body Language Mastery" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption">💪 Ngôn ngữ cơ thể chuyên nghiệp - Làm chủ sân khấu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Plan -->
+    <div class="action-plan">
+        <div class="section-title">📌 Lộ trình thực hành (Action Plan)</div>
+        <div class="plan-flex">
+            <div class="plan-item">🎤 Thuyết trình lớp<br><span style="font-size:0.7rem;">Mỗi tuần 1 chủ đề</span></div>
+            <div class="plan-item">⚡ Thi tranh biện<br><span style="font-size:0.7rem;">Câu lạc bộ hùng biện</span></div>
+            <div class="plan-item">🧠 Dạy lại cho người khác<br><span style="font-size:0.7rem;">Phương pháp học hiệu quả nhất</span></div>
+        </div>
+    </div>
+
+    <!-- Gamification: Lịch điểm danh + Bảng thành tích -->
+    <div class="gamify-row">
+        <div class="calendar-panel">
+            <h3 style="margin-bottom: 0.25rem;">📆 Thử thách 30 ngày vàng</h3>
+            <p style="font-size: 0.8rem; color: #475569;">Mỗi ngày điểm danh nhận sao + tăng giờ luyện tập</p>
+            <div id="calendarStars" class="star-grid"></div>
+            <button id="checkinDailyBtn" class="btn-checkin">✅ Điểm danh hôm nay</button>
+            <div id="smartNotify" class="notification-smart">✨ Chào mừng! Hãy điểm danh và bắt đầu luyện nói.</div>
+        </div>
+        <div class="stats-panel">
+            <h3>🏅 Thành tích & Cấp độ</h3>
+            <div class="stat-line"><span>📄 Số bài đã gửi AI</span><strong id="statPosts">0</strong></div>
+            <div class="stat-line"><span>🎧 Số giờ luyện nói</span><strong id="statHours">0.0</strong></div>
+            <div class="stat-line"><span>⭐ Chuỗi điểm danh</span><strong id="statStreak">0</strong></div>
+            <div class="progress-bar"><div id="rankProgress" class="progress-fill" style="width:0%"></div></div>
+            <div id="rankBadge" style="margin-top: 12px; font-weight: 600;">🌱 Tân binh hùng biện</div>
+            <button id="resetDataBtn" style="margin-top: 16px; font-size:0.7rem; background:#eef2ff; padding:4px 12px; border-radius:30px; color:#4b5563; cursor:pointer;">🔄 Đặt lại dữ liệu</button>
+        </div>
+    </div>
+    <footer>🎯 Mỗi ngày một giọng nói tự tin — AI đồng hành cùng bạn chinh phục kỹ năng thuyết trình.</footer>
+</div>
+
+<script>
+    // ---------- STORAGE & STATE ----------
+    let checkins = JSON.parse(localStorage.getItem("debate_checkins")) || Array(30).fill(false);
+    let totalSubmissions = parseInt(localStorage.getItem("debate_total_submissions")) || 0;
+    let totalPracticeHours = parseFloat(localStorage.getItem("debate_hours")) || 0.0;
+
+    // Stance tracking
+    let techStance = localStorage.getItem("tech_stance") || null;   // 'pro' or 'con'
+    let skillStance = localStorage.getItem("skill_stance") || null;
+
+    // Helper: Cập nhật toàn bộ UI
+    function updateAllUI() {
+        // Cập nhật header & stats panel
+        const checkedDays = checkins.filter(v => v === true).length;
+        document.getElementById("totalCheckins").innerText = checkedDays;
+        document.getElementById("totalPostsDisplay").innerText = totalSubmissions;
+        document.getElementById("hoursDisplay").innerText = totalPracticeHours.toFixed(1);
+        document.getElementById("statPosts").innerText = totalSubmissions;
+        document.getElementById("statHours").innerText = totalPracticeHours.toFixed(1);
+        
+        // streak (số ngày liên tiếp gần nhất - đơn giản hóa: đếm từ hôm nay lùi)
+        let streak = 0;
+        const todayIdx = new Date().getDate() % 30;
+        for(let i = todayIdx; i >= 0; i--) {
+            if(checkins[i]) streak++;
+            else break;
+        }
+        document.getElementById("statStreak").innerText = streak;
+        
+        // Progress bar & cấp độ dựa trên giờ
+        let percent = Math.min(100, (totalPracticeHours / 20) * 100);
+        document.getElementById("rankProgress").style.width = percent + "%";
+        let level = "";
+        if(totalPracticeHours < 2) level = "🌱 Tân binh hùng biện";
+        else if(totalPracticeHours < 5) level = "🗣️ Người tập sự";
+        else if(totalPracticeHours < 10) level = "🎙️ Diễn giả tiềm năng";
+        else if(totalPracticeHours < 16) level = "🔥 Chuyên gia thuyết phục";
+        else level = "🏆 Bậc thầy hùng biện";
+        document.getElementById("rankBadge").innerHTML = `🏅 ${level}`;
+        
+        renderCalendar();
+        syncStanceButtons();
+        saveToLocal();
+    }
+
+    function renderCalendar() {
+        const container = document.getElementById("calendarStars");
+        container.innerHTML = "";
+        for(let i=0; i<30; i++) {
+            const dayDiv = document.createElement("div");
+            dayDiv.className = "star-cell";
+            if(checkins[i]) {
+                dayDiv.classList.add("active");
+                dayDiv.innerHTML = `⭐${i+1}`;
+            } else {
+                dayDiv.innerHTML = `${i+1}`;
+            }
+            dayDiv.addEventListener("click", ((idx) => () => {
+                if(checkins[idx]) alert(`✅ Ngày ${idx+1}: bạn đã luyện tập! Cố gắng duy trì.`);
+                else alert(`📅 Ngày ${idx+1}: chưa điểm danh. Hãy nhấn nút "Điểm danh hôm nay" để tích sao.`);
+            })(i));
+            container.appendChild(dayDiv);
+        }
+    }
+
+    function syncStanceButtons() {
+        // Tech buttons
+        document.querySelectorAll("[data-tech]").forEach(btn => {
+            const val = btn.getAttribute("data-tech");
+            btn.classList.remove("active-pro", "active-con");
+            if(techStance === val) {
+                if(val === "pro") btn.classList.add("active-pro");
+                else btn.classList.add("active-con");
+            }
+        });
+        // Skill buttons
+        document.querySelectorAll("[data-skill]").forEach(btn => {
+            const val = btn.getAttribute("data-skill");
+            btn.classList.remove("active-pro", "active-con");
+            if(skillStance === val) {
+                if(val === "pro") btn.classList.add("active-pro");
+                else btn.classList.add("active-con");
+            }
+        });
+    }
+
+    function saveToLocal() {
+        localStorage.setItem("debate_checkins", JSON.stringify(checkins));
+        localStorage.setItem("debate_total_submissions", totalSubmissions);
+        localStorage.setItem("debate_hours", totalPracticeHours);
+        if(techStance) localStorage.setItem("tech_stance", techStance);
+        if(skillStance) localStorage.setItem("skill_stance", skillStance);
+    }
+
+    // Tăng hoạt động (mỗi bài gửi +0.2 giờ, +1 bài)
+    function addActivity() {
+        totalSubmissions++;
+        totalPracticeHours += 0.2;
+        updateAllUI();
+    }
+
+    // Điểm danh
+    function dailyCheckin() {
+        const todayIdx = new Date().getDate() % 30;
+        if(checkins[todayIdx]) {
+            alert("Hôm nay bạn đã điểm danh rồi! Hãy tập thêm bài thuyết trình mới.");
+            return;
+        }
+        checkins[todayIdx] = true;
+        totalPracticeHours += 0.1; // thêm 0.1 giờ cho việc điểm danh
+        updateAllUI();
+        // Thông báo thông minh (cảm hứng)
+        const messages = [
+            "🎉 Sự chăm chỉ của bạn đang tạo nên khác biệt!",
+            "🔥 Giọng nói của bạn giờ đây đã vững vàng hơn nhiều!",
+            "✨ Tiến bộ mỗi ngày, bạn xứng đáng được khen ngợi.",
+            "💪 Hãy tiếp tục giữ lửa đam mê hùng biện!"
+        ];
+        const randMsg = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById("smartNotify").innerHTML = `💬 ${randMsg}`;
+        setTimeout(() => {
+            if(!document.getElementById("smartNotify")) return;
+            document.getElementById("smartNotify").style.background = "#fffbeb";
+        }, 200);
+    }
+
+    // AI feedback cho 2 nhóm
+    function getTechFeedback(side, userText) {
+        if(side === "pro") {
+            return "🤖 Góc nhìn TIẾN BỘ: " + (userText.trim() || "AI là trợ thủ đắc lực.") + " — Bạn có thể thêm dẫn chứng: AI hỗ trợ chẩn đoán bệnh, tối ưu sản xuất, giải phóng sức lao động. Hãy phản biện rằng phụ thuộc là do cách dùng, không phải bản chất. 🚀";
+        } else {
+            return "⚠️ Góc nhìn PHỤ THUỘC: " + (userText.trim() || "AI làm con người lười tư duy.") + " — Hãy mở rộng: lệ thuộc vào AI làm suy giảm kỹ năng cơ bản, nhưng chúng ta nên đặt ranh giới. Đưa ra giải pháp kết hợp. 👍";
+        }
+    }
+    
+    function getSkillFeedback(side, userText) {
+        if(side === "pro") {
+            return "💪 NỖ LỰC LÀ CHÌA KHÓA: " + (userText.trim() || "Kiên trì tạo nên thành công.") + " — Dẫn chứng: những người vượt khó nhờ nỗ lực không ngừng, may mắn chỉ đến với ai chuẩn bị sẵn sàng. Hãy củng cố lập luận bằng câu chuyện cá nhân! 🎯";
+        } else {
+            return "🍀 MAY MẮN ĐÓNG VAI TRÒ LỚN: " + (userText.trim() || "Cơ hội và hoàn cảnh sinh ra quyết định.") + " — Lập luận thêm: sinh ra trong gia đình thuận lợi, gặp đúng thời điểm. Nhưng kết hợp nỗ lực để tận dụng may mắn. Đây là tranh biện hay, hãy phát triển! ✨";
+        }
+    }
+
+    // Xử lý submit với stance
+    document.getElementById("submitTechBtn").addEventListener("click", () => {
+        if(!techStance) {
+            alert("Vui lòng chọn quan điểm (Tiến bộ / Phụ thuộc) trước khi gửi!");
+            return;
+        }
+        const text = document.getElementById("techSpeechInput").value;
+        if(!text.trim()) {
+            alert("Hãy viết luận điểm của bạn để nhận phản hồi AI chuyên sâu.");
+            return;
+        }
+        const feedback = getTechFeedback(techStance, text);
+        document.getElementById("techFeedbackMsg").innerHTML = `🧠 AI phản hồi: ${feedback}`;
+        addActivity();
+    });
+    
+    document.getElementById("submitSkillBtn").addEventListener("click", () => {
+        if(!skillStance) {
+            alert("Hãy chọn lập trường Nỗ lực hoặc May mắn trước!");
+            return;
+        }
+        const text = document.getElementById("skillSpeechInput").value;
+        if(!text.trim()) {
+            alert("Vui lòng viết bài tranh biện để nhận góp ý từ AI.");
+            return;
+        }
+        const feedback = getSkillFeedback(skillStance, text);
+        document.getElementById("skillFeedbackMsg").innerHTML = `🎤 AI tư vấn: ${feedback}`;
+        addActivity();
+    });
+    
+    // Stance events
+    document.querySelectorAll("[data-tech]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const val = btn.getAttribute("data-tech");
+            techStance = val;
+            localStorage.setItem("tech_stance", techStance);
+            syncStanceButtons();
+            const msg = val === "pro" ? "✅ Bạn chọn: AI giúp con người tiến bộ. Hãy xây dựng luận điểm!" : "⚠️ Bạn chọn: AI gây phụ thuộc. Hãy bảo vệ quan điểm.";
+            document.getElementById("techFeedbackMsg").innerHTML = `💡 ${msg}`;
+        });
+    });
+    
+    document.querySelectorAll("[data-skill]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const val = btn.getAttribute("data-skill");
+            skillStance = val;
+            localStorage.setItem("skill_stance", skillStance);
+            syncStanceButtons();
+            const msg = val === "pro" ? "💪 Lập trường Nỗ lực: thành công từ sự kiên trì!" : "🍀 Lập trường May mắn: cơ hội và thời điểm quan trọng!";
+            document.getElementById("skillFeedbackMsg").innerHTML = `🌟 ${msg}`;
+        });
+    });
+    
+    document.getElementById("checkinDailyBtn").addEventListener("click", dailyCheckin);
+    
+    // Reset data (tiện ích)
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+        if(confirm("⚠️ Đặt lại toàn bộ dữ liệu: Xóa tiến trình điểm danh, số bài và giờ luyện. Bạn chắc chắn?")) {
+            checkins = Array(30).fill(false);
+            totalSubmissions = 0;
+            totalPracticeHours = 0;
+            techStance = null;
+            skillStance = null;
+            localStorage.removeItem("debate_checkins");
+            localStorage.removeItem("debate_total_submissions");
+            localStorage.removeItem("debate_hours");
+            localStorage.removeItem("tech_stance");
+            localStorage.removeItem("skill_stance");
+            updateAllUI();
+            document.getElementById("techFeedbackMsg").innerHTML = "💡 Chọn quan điểm để AI hỗ trợ lập luận sắc bén.";
+            document.getElementById("skillFeedbackMsg").innerHTML = "🌟 Chọn lập trường để xây dựng tranh biện hoàn hảo.";
+            document.getElementById("smartNotify").innerHTML = "✨ Dữ liệu đã được làm mới. Hãy bắt đầu hành trình!";
+        }
+    });
+    
+    // Check missed notification (thông báo vắng mặt thông minh)
+    function updateMissedNotify() {
+        const todayIdx = new Date().getDate() % 30;
+        if(!checkins[todayIdx] && totalSubmissions === 0 && totalPracticeHours === 0) {
+            document.getElementById("smartNotify").innerHTML = "😔 Mình hơi thất vọng vì bạn chưa tận dụng hết tiềm năng... Quay lại luyện tập nhé!";
+        } else if(!checkins[todayIdx] && totalPracticeHours > 0.5) {
+            document.getElementById("smartNotify").innerHTML = "⏰ Bạn chưa điểm danh hôm nay. Đừng bỏ lỡ cơ hội nhận sao và cải thiện kỹ năng!";
+        } else {
+            // giữ nguyên nội dung cũ nếu đã điểm danh (để hiển thị động)
+            if(checkins[todayIdx]) {
+                const posMsg = ["🔥 Duy trì đà tiến bộ, bạn đang làm rất tốt!", "🎯 Hôm nay bạn đã điểm danh, tiếp tục rèn luyện!"];
+                document.getElementById("smartNotify").innerHTML = `✨ ${posMsg[Math.floor(Math.random()*posMsg.length)]}`;
+            }
+        }
+    }
+    
+    // Khởi tạo lần cuối
+    function init() {
+        updateAllUI();
+        updateMissedNotify();
+        // Nếu chưa có stance thì mặc định không chọn, nhưng vẫn ổn
+        if(techStance) syncStanceButtons();
+        if(skillStance) syncStanceButtons();
+    }
+    init();
+</script>
+</body>
+</html>
